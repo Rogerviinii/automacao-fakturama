@@ -1,10 +1,9 @@
-# fakturama -> link na descrição -> ERP de exemplo que vamos usar
-# pyautogui -> é a ferramenta que a gente vai usar pra automatizar ERP
+
 """
 Esse projeto tem como objetivo acessar o software 
 fakturama e realizar o preenchimento dos produtos.
 """
-# Escrever a lógica que a gente vai construir em português o passo a passo
+
 import pyautogui
 import pyperclip
 import subprocess
@@ -29,13 +28,13 @@ def direita(posicoes_imagem):
 # Abrir o ERP (Fakturama)
 subprocess.Popen([r"C:\Program Files\Fakturama2\Fakturama.exe"])
 
-# encontrou = None
-# encontrou = x, y, largura, altura
+
 encontrou = encontrar_imagem("fakturama.png")
+time.sleep(5)
 
 # fakturama está aberto
 
-# como fazer isso para vários produtos
+#Fazendo o preencimento das informaçoes com base no arquivo excel produtos e a automação com Pyautogi
 tabela_produtos = pd.read_excel("Produtos.xlsx")
 print(tabela_produtos)
 for linha in tabela_produtos.index:
@@ -51,19 +50,21 @@ for linha in tabela_produtos.index:
     estoque = tabela_produtos.loc[linha, "Estoque"]
 
     # Clicar no menu New
-    encontrou = encontrar_imagem("menu_new.png")
+    encontrou = encontrar_imagem("new.png")
     pyautogui.click(pyautogui.center(encontrou))
 
     # Clicar em New Product
-    encontrou = encontrar_imagem("new_product.png")
+    encontrou = encontrar_imagem("new_produtc.png")
     pyautogui.click(pyautogui.center(encontrou))
+
+    time.sleep(1)
 
     # preencher todos os campos
     encontrou = encontrar_imagem("item_number.png")
     pyautogui.click(direita(encontrou))
     escrever_texto(str(id))
 
-    encontrou = encontrar_imagem("name_produto.png")
+    encontrou = encontrar_imagem("campo_nome.png")
     pyautogui.click(direita(encontrou))
     escrever_texto(str(nome))
 
@@ -102,10 +103,11 @@ for linha in tabela_produtos.index:
     encontrou = encontrar_imagem("select_picture.png")
     pyautogui.click(pyautogui.center(encontrou))
 
+    time.sleep(2)
     encontrou = encontrar_imagem("nome_arquivo.png")
-    escrever_texto(rf"C:\Users\joaol\Downloads\{str(imagem)}")
+    escrever_texto(rf"C:\Users\Roger\Downloads\Imagens Produtos\{str(imagem)}")
     pyautogui.press("enter")
 
     # clicar em salvar
-    encontrou = encontrar_imagem("botaosave.png")
+    encontrou = encontrar_imagem("save.png")
     pyautogui.click(pyautogui.center(encontrou))
